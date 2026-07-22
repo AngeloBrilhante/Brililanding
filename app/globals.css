@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   BASE
+   ============================================================ */
+@layer base {
+  :root {
+    --marquee-duration: 40s;
+  }
+
+  * {
+    @apply border-white/10;
+  }
+
+  html {
+    scroll-behavior: smooth; /* fallback quando o Lenis não roda (reduced-motion) */
+    -webkit-text-size-adjust: 100%;
+    /* Trava o scroll horizontal (no mobile quem rola costuma ser o html).
+       'clip' clipa sem virar container de scroll → não quebra position:sticky. */
+    overflow-x: clip;
+  }
+
+  /* Lenis controla o scroll no JS; evitamos conflito com o smooth nativo. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-ink text-cloud font-sans antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: rgba(168, 85, 247, 0.35);
+    color: #fff;
+  }
+
+  /* Scrollbar discreta e no tema */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0a0a0f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(#3c1a78, #1c1930);
+    border-radius: 999px;
+    border: 2px solid #0a0a0f;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+    text-wrap: balance;
+  }
+
+  /* Respeita a preferência do sistema por menos movimento. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ============================================================
+   COMPONENTES / UTILIDADES
+   ============================================================ */
+@layer components {
+  /* Container central com respiro generoso */
+  .container-brili {
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Vidro leve (glassmorphism) usado em cards e navbar */
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+
+  /* Texto com gradiente da marca */
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  /* Serif itálica de acento (ex.: "com IA") */
+  .accent-serif {
+    @apply font-serif italic font-normal text-brand-300;
+  }
+
+  /* Label/eyebrow padrão das seções */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-cloud-muted;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Máscara de fade nas bordas (marquee, galeria) */
+  .mask-x-fade {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  /* Pausa animações CSS no hover (marquee) */
+  .pause-on-hover:hover * {
+    animation-play-state: paused;
+  }
+
+  /* Esconde a scrollbar mantendo o scroll (galeria horizontal) */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ============================================================
+   TEMPLATES-DEMO — cada nicho aplica seu próprio tema via CSS vars.
+   O wrapper .template-root define as variáveis (cores/fontes) e pinta
+   o fundo por cima do tema escuro da Brili.
+   ============================================================ */
+.template-root {
+  background: var(--t-bg);
+  color: var(--t-ink);
+  font-family: var(--t-body, var(--font-sans));
+}
+.template-root h1,
+.template-root h2,
+.template-root h3,
+.template-root h4 {
+  font-family: var(--t-display, var(--font-sans));
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* Rolagem suave ao clicar nas âncoras internas do demo */
+.template-root :is(a[href^="#"]) {
+  scroll-margin-top: 90px;
+}
+
+/* ============================================================
+   GRAIN / RUÍDO — textura premium sobre o fundo
+   SVG de ruído inline (data URI) fixo, com blend suave.
+   ============================================================ */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
