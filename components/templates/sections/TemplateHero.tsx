@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Star, PawPrint } from "lucide-react";
 import type { TemplateConfig } from "@/lib/templates/types";
 import { fadeUp, staggerContainer, EASE } from "@/lib/motion";
+import VetHeroArt from "@/components/templates/art/VetHeroArt";
 
 /**
  * Hero do template. Gradiente quente do tema, título com palavra destacada na
@@ -129,18 +130,25 @@ export default function TemplateHero({ config }: { config: TemplateConfig }) {
           transition={{ duration: 0.8, ease: EASE, delay: 0.2 }}
           className="relative mx-auto w-full max-w-xs sm:max-w-md"
         >
-          <div
-            className="relative grid aspect-[5/4] place-items-center overflow-hidden rounded-[2rem] shadow-2xl sm:aspect-square sm:rounded-[2.5rem]"
-            style={{
-              background: `linear-gradient(150deg, var(--t-primary), ${config.theme.accent})`,
-            }}
-          >
-            <span className="text-[6.5rem] drop-shadow-lg sm:text-[11rem]">
-              {hero.emoji ?? "🐾"}
-            </span>
-            {/* brilho */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]" />
-          </div>
+          {hero.art === "vet" ? (
+            /* Ilustração 3D (SVG) — ver components/templates/art/VetHeroArt */
+            <div className="relative overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-white/25 sm:rounded-[2.5rem]">
+              <VetHeroArt className="block aspect-square w-full" />
+            </div>
+          ) : (
+            <div
+              className="relative grid aspect-[5/4] place-items-center overflow-hidden rounded-[2rem] shadow-2xl sm:aspect-square sm:rounded-[2.5rem]"
+              style={{
+                background: `linear-gradient(150deg, var(--t-primary), ${config.theme.accent})`,
+              }}
+            >
+              <span className="text-[6.5rem] drop-shadow-lg sm:text-[11rem]">
+                {hero.emoji ?? "🐾"}
+              </span>
+              {/* brilho */}
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.35),transparent_55%)]" />
+            </div>
+          )}
 
           {/* selo flutuante: avaliação */}
           <motion.div

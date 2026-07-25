@@ -72,15 +72,15 @@ export default function RootLayout({
       className={`${sans.variable} ${display.variable} ${serif.variable}`}
     >
       <body className="relative min-h-screen bg-ink text-cloud">
-        {/* Camada de fundo ambiente: glows fixos + grain para profundidade premium. */}
+        {/*
+          Fundo: preto sólido + um degradê vertical quase imperceptível e ruído
+          fino. Sem aurora, sem grid, sem glow — a profundidade vem da
+          tipografia e do espaço, não de luz colorida.
+        */}
         <div
           aria-hidden
-          className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        >
-          {/* Blur reduzido no mobile (backdrop/blur gigante trava GPU de celular). */}
-          <div className="absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-brand-700/20 blur-[70px] sm:blur-[140px]" />
-          <div className="absolute bottom-0 right-[-10%] h-[480px] w-[560px] rounded-full bg-brand-500/10 blur-[70px] sm:blur-[130px]" />
-        </div>
+          className="pointer-events-none fixed inset-0 z-0 bg-[linear-gradient(180deg,#0C0C0F_0%,#08080A_38%,#08080A_100%)]"
+        />
         <div aria-hidden className="grain-overlay" />
 
         <LenisProvider>

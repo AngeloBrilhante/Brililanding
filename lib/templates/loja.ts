@@ -1,30 +1,33 @@
 import type { TemplateConfig } from "./types";
 
 /**
- * Template de demonstração — LOJA / E-COMMERCE ("Lumina Store").
- * Visual: moda minimalista (preto + índigo, muito branco).
- * A seção "serviços" é reaproveitada como benefícios de compra.
+ * Template de demonstração — LOJA / E-COMMERCE ("Brili", moda).
+ * Visual: e-commerce de moda urbano e clean (branco + preto, acento vermelho).
+ *
+ * Este config vale para os METADADOS da página e para a galeria — a rota
+ * /templates/loja renderiza um layout sob medida em
+ * components/templates/loja/LojaSite, não o motor genérico.
  */
 export const loja: TemplateConfig = {
   slug: "loja",
-  niche: "Loja",
-  businessName: "Lumina Store",
+  niche: "Moda & e-commerce",
+  businessName: "Brili Store",
   logoEmoji: "🛍️",
   tagline: "Moda & lifestyle",
   metaDescription:
-    "Lumina Store — moda, acessórios e lifestyle com entrega rápida. Modelo de site criado pela Brili.",
+    "Brili Store — moda e lifestyle com estilo, entrega rápida e troca fácil. Modelo de site criado pela Brili.",
 
   theme: {
-    bg: "#FAFAFA",
-    surface: "#FFFFFF",
-    ink: "#111114",
-    muted: "#6B7280",
-    border: "#ECECEC",
-    primary: "#111114",
+    bg: "#FFFFFF",
+    surface: "#F6F5F3",
+    ink: "#141414",
+    muted: "#6A6A6A",
+    border: "#ECEAE6",
+    primary: "#141414",
     primaryInk: "#FFFFFF",
-    accent: "#6366F1",
-    heroFrom: "#EFEFF3",
-    heroTo: "#FAFAFA",
+    accent: "#E4002B",
+    heroFrom: "#F6F5F3",
+    heroTo: "#FFFFFF",
     display: "var(--font-poppins)",
     body: "var(--font-sans)",
   },

@@ -16,13 +16,20 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // fundo
+        // fundo — preto neutro (sem viés roxo: o roxo é só acento)
         ink: {
-          DEFAULT: "#0A0A0F", // fundo quase-preto
-          900: "#0A0A0F",
-          800: "#0F0E15",
-          700: "#15131F",
-          600: "#1C1930",
+          DEFAULT: "#08080A",
+          900: "#08080A",
+          800: "#0D0D10",
+          700: "#131316",
+          600: "#1A1A1E",
+        },
+        // superfícies claras (seções invertidas, ritmo editorial)
+        paper: {
+          DEFAULT: "#FAFAFA",
+          muted: "#F1F1F2",
+          ink: "#0B0B0D",
+          soft: "#6B6B73",
         },
         // roxos da marca
         brand: {
@@ -37,11 +44,11 @@ const config: Config = {
           800: "#5B21B6",
           900: "#3C1A78",
         },
-        // texto off-white
+        // texto — cinzas neutros
         cloud: {
-          DEFAULT: "#F4F2FB",
-          muted: "#B7B4C7",
-          faint: "#82809A",
+          DEFAULT: "#F4F4F6",
+          muted: "#9B9BA3",
+          faint: "#6A6A72",
         },
       },
       fontFamily: {
@@ -53,17 +60,15 @@ const config: Config = {
         "4xl": "2rem",
         "5xl": "2.5rem",
       },
+      // Sombras neutras e discretas — nada de glow/neon.
       boxShadow: {
-        glow: "0 0 60px -12px rgba(124, 58, 237, 0.55)",
-        "glow-strong": "0 0 90px -10px rgba(168, 85, 247, 0.65)",
-        card: "0 24px 60px -24px rgba(0, 0, 0, 0.6)",
-        "card-hover": "0 40px 90px -30px rgba(124, 58, 237, 0.45)",
+        card: "0 30px 60px -30px rgba(0, 0, 0, 0.75)",
+        lift: "0 40px 90px -40px rgba(0, 0, 0, 0.85)",
+        screen: "0 60px 120px -50px rgba(0, 0, 0, 0.9)",
       },
       backgroundImage: {
         "brand-gradient":
           "linear-gradient(120deg, #7C3AED 0%, #A855F7 50%, #6D28D9 100%)",
-        "radial-fade":
-          "radial-gradient(60% 60% at 50% 40%, rgba(124,58,237,0.28) 0%, rgba(10,10,15,0) 70%)",
       },
       keyframes: {
         marquee: {

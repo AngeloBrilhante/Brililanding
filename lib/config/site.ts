@@ -10,15 +10,15 @@ export const site = {
   whatsapp: "5585998028431",
   location: "São Paulo, Brasil",
   ctaPrimary: { label: "Pedir orçamento", href: "#orcamento" },
-  ctaLogin: { label: "Ver modelos", href: "#templates" },
+  ctaLogin: { label: "Ver trabalhos", href: "#trabalhos" },
 };
 
 export type NavItem = { label: string; href: string };
 
 export const navItems: NavItem[] = [
-  { label: "Produtos", href: "#produtos" },
-  { label: "Soluções", href: "#vibe" },
-  { label: "Recursos", href: "#recursos" },
+  { label: "Trabalhos", href: "#trabalhos" },
+  { label: "Disciplinas", href: "#recursos" },
+  { label: "Processo", href: "#processo" },
   { label: "Contato", href: "#orcamento" },
 ];
 

@@ -66,6 +66,7 @@ export type TemplateConfig = {
     ctaSecondary?: string;
     stats?: Stat[];
     emoji?: string; // foco visual do hero (placeholder de foto)
+    art?: "vet"; // ilustração 3D no lugar do emoji (components/templates/art)
     floatingBadge?: string; // texto do selo flutuante (default "Agende online")
   };
 

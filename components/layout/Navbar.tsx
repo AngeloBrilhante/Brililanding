@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import Button from "@/components/ui/Button";
 import { navItems, site } from "@/lib/config/site";
@@ -10,162 +10,129 @@ import { useLenis } from "@/components/providers/LenisProvider";
 import { EASE } from "@/lib/motion";
 
 /**
- * Navbar sticky. Ao rolar:
- * - Ganha fundo com blur/backdrop e borda (estado "scrolled").
- * - Reduz a altura suavemente (padding menor).
- * Navegação por âncora usa o Lenis (scroll suave) com offset da navbar.
+ * Navbar flutuante: faixa fina e translúcida, blur discreto, raio pequeno.
+ * Não encolhe no scroll — apenas ganha fundo e o fio de borda aparece.
+ * Menu minimalista com sublinhado animado; um único CTA em destaque.
+ * A navegação por âncora passa pelo Lenis (com offset da barra).
  */
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
   const lenis = useLenis();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Trava o scroll do body quando o menu mobile está aberto.
+  // Trava o scroll do body com o menu mobile aberto.
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [menuOpen]);
+  }, [open]);
 
-  const handleAnchor = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    href: string
-  ) => {
-    if (!href.startsWith("#")) return;
-    e.preventDefault();
-    setMenuOpen(false);
-    const target = document.querySelector(href);
-    if (!target) return;
-    if (lenis) {
-      lenis.scrollTo(target as HTMLElement, { offset: -90 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const goTo = useCallback(
+    (href: string) => (e: React.MouseEvent) => {
+      if (!href.startsWith("#")) return;
+      const el = document.querySelector(href);
+      if (!el) return;
+      e.preventDefault();
+      setOpen(false);
+      if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -96 });
+      else el.scrollIntoView({ behavior: "smooth" });
+    },
+    [lenis]
+  );
 
   return (
-    <header className="sticky top-0 z-40 w-full">
-      <motion.div
-        animate={{
-          backgroundColor: scrolled
-            ? "rgba(10,10,15,0.72)"
-            : "rgba(10,10,15,0)",
-          borderColor: scrolled
-            ? "rgba(255,255,255,0.08)"
-            : "rgba(255,255,255,0)",
-        }}
-        transition={{ duration: 0.4, ease: EASE }}
-        className={`border-b ${
-          scrolled ? "backdrop-blur-xl backdrop-saturate-150" : ""
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 sm:px-6 sm:pt-5">
+      <nav
+        className={`mx-auto flex h-16 w-full max-w-[1180px] items-center gap-6 rounded-xl px-4 transition-colors duration-500 sm:px-5 ${
+          scrolled
+            ? "border border-white/[0.08] bg-ink/70 backdrop-blur-xl"
+            : "border border-transparent"
         }`}
       >
-        <div className="container-brili">
-          <motion.nav
-            animate={{ paddingTop: scrolled ? 10 : 18, paddingBottom: scrolled ? 10 : 18 }}
-            transition={{ duration: 0.4, ease: EASE }}
-            className="flex items-center justify-between"
-          >
-            <BrandLogo />
+        <BrandLogo onClick={undefined} />
 
-            {/* Menu desktop */}
-            <div className="hidden items-center gap-1 lg:flex">
-              {navItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={(e) => handleAnchor(e, item.href)}
-                  className="rounded-full px-4 py-2 text-sm text-cloud-muted transition-colors hover:bg-white/5 hover:text-cloud"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-
-            {/* Ações desktop */}
-            <div className="hidden items-center gap-2 lg:flex">
-              <Button href={site.ctaLogin.href} variant="ghost" size="sm" magnetic={false}>
-                {site.ctaLogin.label}
-              </Button>
-              <Button
-                href={site.ctaPrimary.href}
-                variant="primary"
-                size="sm"
-                onClick={(e) =>
-                  handleAnchor(
-                    e as React.MouseEvent<HTMLAnchorElement>,
-                    site.ctaPrimary.href
-                  )
-                }
+        <ul className="mx-auto hidden items-center gap-8 md:flex">
+          {navItems.map((item) => (
+            <li key={item.href}>
+              <a
+                href={item.href}
+                onClick={goTo(item.href)}
+                className="link-underline text-[15px] text-cloud-muted transition-colors duration-200 hover:text-cloud"
               >
-                {site.ctaPrimary.label}
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </div>
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-            {/* Toggle mobile */}
-            <button
-              onClick={() => setMenuOpen((v) => !v)}
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-              aria-expanded={menuOpen}
-              className="grid h-10 w-10 place-items-center rounded-full border border-white/10 text-cloud lg:hidden"
-            >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </motion.nav>
-        </div>
-      </motion.div>
-
-      {/* Painel mobile */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.35, ease: EASE }}
-            className="container-brili lg:hidden"
+        <div className="ml-auto flex items-center gap-4 md:ml-0">
+          <a
+            href={site.ctaLogin.href}
+            onClick={goTo(site.ctaLogin.href)}
+            className="link-underline hidden text-[15px] text-cloud-muted transition-colors duration-200 hover:text-cloud lg:inline-block"
           >
-            <div className="mt-2 glass rounded-3xl p-4">
-              <div className="flex flex-col">
-                {navItems.map((item) => (
+            {site.ctaLogin.label}
+          </a>
+          <Button
+            href={site.ctaPrimary.href}
+            onClick={goTo(site.ctaPrimary.href)}
+            size="md"
+            className="hidden sm:inline-flex"
+          >
+            {site.ctaPrimary.label}
+          </Button>
+
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-label={open ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={open}
+            className="grid h-11 w-11 place-items-center rounded-full border border-white/10 text-cloud transition-colors duration-200 hover:border-white/25 md:hidden"
+          >
+            {open ? <X className="h-[18px] w-[18px]" /> : <Menu className="h-[18px] w-[18px]" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* painel mobile */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: EASE }}
+            className="mx-auto mt-2 w-full max-w-[1180px] overflow-hidden rounded-xl border border-white/[0.08] bg-ink/95 backdrop-blur-xl md:hidden"
+          >
+            <ul className="flex flex-col p-2">
+              {navItems.map((item) => (
+                <li key={item.href}>
                   <a
-                    key={item.href}
                     href={item.href}
-                    onClick={(e) => handleAnchor(e, item.href)}
-                    className="rounded-2xl px-4 py-3 text-base text-cloud-muted transition-colors hover:bg-white/5 hover:text-cloud"
+                    onClick={goTo(item.href)}
+                    className="block rounded-lg px-4 py-3.5 text-lg text-cloud transition-colors duration-200 hover:bg-white/[0.04]"
                   >
                     {item.label}
                   </a>
-                ))}
-              </div>
-              <div className="mt-3 flex flex-col gap-2">
-                <Button href={site.ctaLogin.href} variant="outline" size="md" magnetic={false}>
-                  {site.ctaLogin.label}
-                </Button>
-                <Button
-                  href={site.ctaPrimary.href}
-                  variant="primary"
-                  size="md"
-                  magnetic={false}
-                  onClick={(e) =>
-                    handleAnchor(
-                      e as React.MouseEvent<HTMLAnchorElement>,
-                      site.ctaPrimary.href
-                    )
-                  }
-                >
-                  {site.ctaPrimary.label}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
-              </div>
+                </li>
+              ))}
+            </ul>
+            <div className="p-4 pt-2">
+              <Button
+                href={site.ctaPrimary.href}
+                onClick={goTo(site.ctaPrimary.href)}
+                size="lg"
+                className="w-full"
+              >
+                {site.ctaPrimary.label}
+              </Button>
             </div>
           </motion.div>
         )}

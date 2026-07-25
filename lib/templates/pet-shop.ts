@@ -1,31 +1,33 @@
 import type { TemplateConfig } from "./types";
 
 /**
- * Template de demonstração — PET SHOP ("Patas & Cia").
+ * Template de demonstração — BRILI PET (clínica veterinária 24h + petshop).
  * Conteúdo fictício, porém realista, para a Brili mostrar ao cliente.
  * Visual: quente e amigável (laranja + verde, fontes arredondadas Poppins/Nunito).
- * Troque textos, preços e o emoji-foco livremente; para fotos reais, veja o
- * comentário nas seções (components/templates/sections).
+ *
+ * Este config vale para os METADADOS da página (título/descrição) e para a
+ * galeria — a rota /templates/pet-shop renderiza um layout sob medida em
+ * components/templates/petshop/BriliPetSite, não o motor genérico.
  */
 export const petShop: TemplateConfig = {
   slug: "pet-shop",
-  niche: "Pet Shop",
-  businessName: "Patas & Cia",
+  niche: "Clínica veterinária 24h",
+  businessName: "Brili Pet",
   logoEmoji: "🐾",
-  tagline: "Pet shop & clínica veterinária",
+  tagline: "Clínica veterinária, petshop e táxi pet 24 horas",
   metaDescription:
-    "Patas & Cia — banho e tosa, veterinário, hotelzinho e loja para o seu pet. Modelo de site criado pela Brili.",
+    "Brili Pet — clínica veterinária 24 horas: emergências, consultas, exames, cirurgias, internação, banho e tosa, táxi pet e petshop. Modelo de site criado pela Brili.",
 
   theme: {
     bg: "#FFF7F0",
     surface: "#FFFFFF",
-    ink: "#2A1E16",
-    muted: "#7C6A5D",
-    border: "#F1E5D8",
-    primary: "#FF7A1A",
+    ink: "#22303F",
+    muted: "#5F7183",
+    border: "#EFE7DF",
+    primary: "#F5822B",
     primaryInk: "#FFFFFF",
-    accent: "#16A34A",
-    heroFrom: "#FFE4C9",
+    accent: "#3E8E41",
+    heroFrom: "#FFE2C9",
     heroTo: "#FFF7F0",
     display: "var(--font-poppins)",
     body: "var(--font-nunito)",
@@ -40,18 +42,22 @@ export const petShop: TemplateConfig = {
   ],
 
   hero: {
-    badge: "🐾 Pet shop & clínica veterinária",
-    title: "Cuidado de verdade para quem é",
+    badge: "🐾 Clínica veterinária 24 horas",
+    title: "Atendimento imediato para quem é",
     highlight: "da família",
     subtitle:
-      "Banho, tosa, veterinário e hotelzinho com todo o carinho que o seu melhor amigo merece — pertinho de você.",
-    ctaPrimary: "Agendar banho & tosa",
+      "Emergência, consultas, exames, cirurgias e internação — saúde de qualidade para o seu pet a qualquer hora do dia ou da noite.",
+    ctaPrimary: "Falar no WhatsApp",
     ctaSecondary: "Ver serviços",
     emoji: "🐶",
+    // Só valeria se o pet-shop voltasse ao motor genérico: hoje a rota
+    // /templates/pet-shop renderiza components/templates/petshop/BriliPetSite.
+    // Este config segue valendo para os metadados da página e a galeria.
+    art: "vet",
     stats: [
       { value: "12 anos", label: "cuidando de pets" },
-      { value: "8 mil+", label: "pets felizes" },
-      { value: "4,9 ★", label: "avaliação dos tutores" },
+      { value: "24h", label: "plantão veterinário" },
+      { value: "4,8 ★", label: "avaliação dos tutores" },
     ],
   },
 
@@ -163,10 +169,10 @@ export const petShop: TemplateConfig = {
     title: "Agende o cuidado do seu pet",
     subtitle:
       "Fale com a gente pelo WhatsApp e garanta o melhor horário para o seu melhor amigo.",
-    phone: "(11) 4002-8922",
-    whatsapp: "5511940028922",
-    address: "Rua das Acácias, 210 — Vila Feliz, São Paulo/SP",
-    hours: "Seg a Sáb, 8h às 19h",
+    phone: "(85) 3011-4050",
+    whatsapp: "5585988770123",
+    address: "Av. Santos Dumont, 3131 — Aldeota, Fortaleza/CE",
+    hours: "Aberto 24 horas, todos os dias",
     cta: "Agendar pelo WhatsApp",
   },
 };

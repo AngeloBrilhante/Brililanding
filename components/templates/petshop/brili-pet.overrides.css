@@ -1,0 +1,24 @@
+/* Ajustes do template Brili Pet que ficam FORA do CSS gerado (brili-pet.css).
+   Importado DEPOIS de brili-pet.css, então vence por ordem (mesma
+   especificidade .brilipet). */
+
+/* Fontes: usa as versões self-hosted carregadas por next/font em
+   app/templates/layout.tsx (--font-poppins / --font-nunito), com o nome
+   literal como fallback caso a variável não exista. */
+.brilipet {
+  --fonte-titulo: var(--font-poppins), "Poppins", system-ui, sans-serif;
+  --fonte-corpo: var(--font-nunito), "Nunito", system-ui, -apple-system, sans-serif;
+}
+
+/* O botão flutuante de WhatsApp fica à esquerda para não colidir com o selo
+   "feito pela Brili" (BriliBadge), que ocupa o canto inferior direito. */
+.brilipet .wa-float {
+  right: auto;
+  left: 20px;
+}
+@media (max-width: 780px) {
+  .brilipet .wa-float {
+    right: auto;
+    left: 16px;
+  }
+}

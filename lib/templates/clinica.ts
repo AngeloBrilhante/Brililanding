@@ -1,31 +1,34 @@
 import type { TemplateConfig } from "./types";
 
 /**
- * Template de demonstração — CLÍNICA / SAÚDE ("Clínica Vitalis").
- * Visual: limpo e confiável (azul + teal, títulos Poppins, corpo Inter).
- * Sem loja (clínicas não vendem produtos) → a seção de produtos se auto-oculta.
+ * Template de demonstração — CLÍNICA ("Brili Clínica", medicina estética).
+ * Visual: sério e sofisticado (branco + azul, títulos em serifada Cormorant).
+ *
+ * Este config vale para os METADADOS da página e para a galeria — a rota
+ * /templates/clinica renderiza um layout sob medida em
+ * components/templates/clinica/ClinicaSite, não o motor genérico.
  */
 export const clinica: TemplateConfig = {
   slug: "clinica",
-  niche: "Clínica",
-  businessName: "Clínica Vitalis",
+  niche: "Clínica de estética",
+  businessName: "Brili Clínica",
   logoEmoji: "🩺",
-  tagline: "Clínica médica & exames",
+  tagline: "Medicina estética & longevidade",
   metaDescription:
-    "Clínica Vitalis — consultas, exames e check-up com equipe especializada. Modelo de site criado pela Brili.",
+    "Brili Clínica — medicina estética e longevidade: avaliação individual, tecnologia de ponta e resultados naturais. Modelo de site criado pela Brili.",
 
   theme: {
-    bg: "#F4F8FC",
-    surface: "#FFFFFF",
-    ink: "#0F1E33",
-    muted: "#5B6B80",
-    border: "#E2EAF3",
-    primary: "#1E6FE0",
+    bg: "#FFFFFF",
+    surface: "#FAF7F2",
+    ink: "#16293A",
+    muted: "#5A6570",
+    border: "#E6ECF0",
+    primary: "#2F6E8F",
     primaryInk: "#FFFFFF",
-    accent: "#14B8A6",
-    heroFrom: "#DCEBFB",
-    heroTo: "#F4F8FC",
-    display: "var(--font-poppins)",
+    accent: "#4E86A8",
+    heroFrom: "#EAF2F7",
+    heroTo: "#FFFFFF",
+    display: "var(--font-cormorant)",
     body: "var(--font-sans)",
   },
 

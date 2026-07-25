@@ -1,8 +1,10 @@
-import { Poppins, Nunito } from "next/font/google";
+import { Poppins, Nunito, Cormorant_Garamond } from "next/font/google";
 
 /**
- * Layout dos templates-demo. Carrega fontes "amigáveis" (Poppins/Nunito) e
- * expõe suas CSS variables para os temas dos templates escolherem.
+ * Layout dos templates-demo. Carrega fontes e expõe suas CSS variables para os
+ * temas dos templates escolherem:
+ * - Poppins/Nunito → nichos "amigáveis" (ex.: pet shop).
+ * - Cormorant Garamond → serifada elegante para nichos sofisticados (clínica).
  * Fica aninhado sob o root layout (mantém Lenis/smooth scroll), mas cada
  * TemplateSite pinta seu próprio fundo por cima do tema escuro da Brili.
  */
@@ -20,12 +22,22 @@ const nunito = Nunito({
   display: "swap",
 });
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
 export default function TemplatesLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${poppins.variable} ${nunito.variable}`}>{children}</div>
+    <div className={`${poppins.variable} ${nunito.variable} ${cormorant.variable}`}>
+      {children}
+    </div>
   );
 }

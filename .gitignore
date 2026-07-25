@@ -38,3 +38,8 @@ next-env.d.ts
 /brililanding
 # assets soltos na raiz (o que for usado mora em /public)
 /*.svg
+/*.jpg
+/*.jpeg
+/*.png
+# fonte standalone do template pet shop (assets já portados p/ /public/brili-pet)
+/Brili Pet/

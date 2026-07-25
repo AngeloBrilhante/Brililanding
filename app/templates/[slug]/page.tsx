@@ -1,7 +1,20 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import TemplateSite from "@/components/templates/TemplateSite";
+import BriliPetSite from "@/components/templates/petshop/BriliPetSite";
+import ClinicaSite from "@/components/templates/clinica/ClinicaSite";
+import LojaSite from "@/components/templates/loja/LojaSite";
 import { getTemplate, templateSlugs } from "@/lib/templates/registry";
+
+/**
+ * Templates com layout sob medida (fora do motor genérico).
+ * O config em lib/templates/ segue valendo para metadados e para a galeria.
+ */
+const CUSTOM_LAYOUTS: Record<string, () => JSX.Element> = {
+  "pet-shop": BriliPetSite,
+  clinica: ClinicaSite,
+  loja: LojaSite,
+};
 
 /**
  * Rota de cada template-demo: /templates/<slug> (ex.: /templates/pet-shop).
@@ -31,5 +44,9 @@ export default function TemplatePage({
 }) {
   const config = getTemplate(params.slug);
   if (!config) notFound();
+
+  const Custom = CUSTOM_LAYOUTS[params.slug];
+  if (Custom) return <Custom />;
+
   return <TemplateSite config={config} />;
 }
