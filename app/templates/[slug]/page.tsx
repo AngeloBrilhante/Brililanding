@@ -4,6 +4,9 @@ import TemplateSite from "@/components/templates/TemplateSite";
 import BriliPetSite from "@/components/templates/petshop/BriliPetSite";
 import ClinicaSite from "@/components/templates/clinica/ClinicaSite";
 import LojaSite from "@/components/templates/loja/LojaSite";
+import RestauranteSite from "@/components/templates/restaurante/RestauranteSite";
+import JoiasSite from "@/components/templates/joias/JoiasSite";
+import AutomotivoSite from "@/components/templates/automotivo/AutomotivoSite";
 import { getTemplate, templateSlugs } from "@/lib/templates/registry";
 
 /**
@@ -14,6 +17,9 @@ const CUSTOM_LAYOUTS: Record<string, () => JSX.Element> = {
   "pet-shop": BriliPetSite,
   clinica: ClinicaSite,
   loja: LojaSite,
+  restaurante: RestauranteSite,
+  joias: JoiasSite,
+  automotivo: AutomotivoSite,
 };
 
 /**

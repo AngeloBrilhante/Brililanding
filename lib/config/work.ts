@@ -51,7 +51,7 @@ export const works: Work[] = [
   {
     index: "03",
     client: "Fogo & Brasa",
-    segment: "Gastronomia & delivery",
+    segment: "Churrascaria & steakhouse",
     year: "2024",
     summary:
       "Steakhouse que dependia de intermediário para reservar mesa. Hoje a reserva acontece na própria página, sem comissão.",
@@ -67,8 +67,8 @@ export const works: Work[] = [
 /** Nichos com demo pronto — grade secundária, mais discreta que os cases. */
 export const demos = [
   { name: "Moda & e-commerce", image: "/mockups/case-loja.jpg", href: "/templates/loja" },
-  { name: "Salão & estética", image: "/mockups/case-beleza.jpg", href: "/templates/beleza" },
-  { name: "Serviços & obras", image: "/mockups/case-servicos.jpg", href: "/templates/servicos" },
+  { name: "Joalheria & acessórios", image: "/mockups/case-joias.jpg", href: "/templates/joias" },
+  { name: "Revenda de veículos", image: "/mockups/case-automotivo.jpg", href: "/templates/automotivo" },
 ];
 
 /** Disciplinas — lista tipográfica, não cards. */

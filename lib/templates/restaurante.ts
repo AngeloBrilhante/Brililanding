@@ -1,32 +1,34 @@
 import type { TemplateConfig } from "./types";
 
 /**
- * Template de demonstração — RESTAURANTE ("Fogo & Brasa").
- * Visual: quente e sofisticado (vermelho/brasa + creme, títulos em serif
- * itálica — Instrument Serif, herdada do root layout).
- * A seção "loja" vira o cardápio.
+ * Template de demonstração — RESTAURANTE ("Fogo & Brasa", churrascaria).
+ * Visual: quente e robusto (carvão + brasa + dourado, títulos em Playfair).
+ *
+ * Este config vale para os METADADOS e a galeria — a rota
+ * /templates/restaurante renderiza um layout sob medida em
+ * components/templates/restaurante/RestauranteSite, não o motor genérico.
  */
 export const restaurante: TemplateConfig = {
   slug: "restaurante",
-  niche: "Restaurante",
+  niche: "Churrascaria & steakhouse",
   businessName: "Fogo & Brasa",
   logoEmoji: "🔥",
-  tagline: "Steakhouse & bar",
+  tagline: "Carnes na brasa desde 1998",
   metaDescription:
-    "Fogo & Brasa — carnes na brasa, chopp gelado e ambiente aconchegante. Modelo de site criado pela Brili.",
+    "Fogo & Brasa — cortes nobres na brasa, adega e ambiente aconchegante em Fortaleza. Modelo de site criado pela Brili.",
 
   theme: {
-    bg: "#FBF6EF",
-    surface: "#FFFFFF",
-    ink: "#2A1A12",
-    muted: "#6F5B4E",
-    border: "#EFE3D5",
-    primary: "#C2410C",
+    bg: "#17110D",
+    surface: "#1E1610",
+    ink: "#F2E7D8",
+    muted: "#A79684",
+    border: "#2C231C",
+    primary: "#DB5A2A",
     primaryInk: "#FFFFFF",
-    accent: "#B45309",
-    heroFrom: "#F6E3CE",
-    heroTo: "#FBF6EF",
-    display: "var(--font-serif)",
+    accent: "#C9A24B",
+    heroFrom: "#241A13",
+    heroTo: "#17110D",
+    display: "var(--font-playfair)",
     body: "var(--font-sans)",
   },
 

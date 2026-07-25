@@ -3,8 +3,8 @@ import { petShop } from "./pet-shop";
 import { clinica } from "./clinica";
 import { loja } from "./loja";
 import { restaurante } from "./restaurante";
-import { beleza } from "./beleza";
-import { servicos } from "./servicos";
+import { joias } from "./joias";
+import { automotivo } from "./automotivo";
 
 /**
  * Registro central de templates disponíveis.
@@ -16,8 +16,8 @@ export const templateRegistry: Record<string, TemplateConfig> = {
   [clinica.slug]: clinica,
   [loja.slug]: loja,
   [restaurante.slug]: restaurante,
-  [beleza.slug]: beleza,
-  [servicos.slug]: servicos,
+  [joias.slug]: joias,
+  [automotivo.slug]: automotivo,
 };
 
 export const templateSlugs = Object.keys(templateRegistry);

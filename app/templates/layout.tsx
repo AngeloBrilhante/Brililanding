@@ -1,4 +1,4 @@
-import { Poppins, Nunito, Cormorant_Garamond } from "next/font/google";
+import { Poppins, Nunito, Cormorant_Garamond, Playfair_Display } from "next/font/google";
 
 /**
  * Layout dos templates-demo. Carrega fontes e expõe suas CSS variables para os
@@ -30,13 +30,23 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  style: ["normal", "italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
+
 export default function TemplatesLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <div className={`${poppins.variable} ${nunito.variable} ${cormorant.variable}`}>
+    <div
+      className={`${poppins.variable} ${nunito.variable} ${cormorant.variable} ${playfair.variable}`}
+    >
       {children}
     </div>
   );
