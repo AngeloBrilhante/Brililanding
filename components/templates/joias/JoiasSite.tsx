@@ -243,7 +243,7 @@ export default function JoiasSite() {
               <Reveal key={c.nome} delay={(i % 4) * 0.06}>
                 <a href="#novidades" className="group block">
                   <div className="overflow-hidden">
-                    <img src={c.img} alt={c.nome} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img loading="lazy" decoding="async" src={c.img} alt={c.nome} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                   <div className="mt-4 flex items-center justify-between">
                     <span className={`${SERIF} text-xl`}>{c.nome}</span>
@@ -272,7 +272,7 @@ export default function JoiasSite() {
                 <Reveal key={p.nome} delay={(i % 3) * 0.05}>
                   <div className="group">
                     <a href={waLink(`Olá! Tenho interesse na joia: ${p.nome} (${p.material}).`)} target="_blank" rel="noopener noreferrer" className="relative block overflow-hidden bg-white">
-                      <img src={p.img} alt={p.nome} className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                      <img loading="lazy" decoding="async" src={p.img} alt={p.nome} className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                       {p.tag && (
                         <span className="absolute left-3 top-3 bg-[#2A2420] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">{p.tag}</span>
                       )}
@@ -295,7 +295,7 @@ export default function JoiasSite() {
         {/* ===================== SOBRE / HISTÓRIA ===================== */}
         <section id="sobre" className="mx-auto grid max-w-[1280px] items-center gap-14 px-6 py-20 md:py-28 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <img src="/joias/anel-4.jpg" alt="Anel delicado sobre linho" className="aspect-[4/5] w-full object-cover" />
+            <img loading="lazy" decoding="async" src="/joias/anel-4.jpg" alt="Anel delicado sobre linho" className="aspect-[4/5] w-full object-cover" />
           </Reveal>
           <Reveal delay={0.1}>
             <span className="text-[12px] uppercase tracking-[0.3em] text-[#B08D57]">Nossa história</span>
@@ -382,7 +382,7 @@ export default function JoiasSite() {
           <div className="grid grid-cols-3 gap-2 md:grid-cols-6">
             {["/joias/anel-1.jpg", "/joias/pendant.jpg", "/joias/brinco.jpg", "/joias/anel-3.jpg", "/joias/brinco-2.jpg", "/joias/anel-2.jpg"].map((src, i) => (
               <a key={i} href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden">
-                <img src={src} alt="Publicação no Instagram" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                <img loading="lazy" decoding="async" src={src} alt="Publicação no Instagram" className="aspect-square w-full object-cover transition-transform duration-700 group-hover:scale-110" />
               </a>
             ))}
           </div>

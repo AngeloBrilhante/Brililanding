@@ -133,13 +133,13 @@ export default function Hero() {
             <div className="relative pb-16 pr-6 sm:pb-20 sm:pr-10">
               <LaptopFrame
                 src="/mockups/hero-desktop.jpg"
-                alt="Landing page criada pela Brili para uma clínica veterinária"
+                alt="Site criado pela Brili para uma revenda de veículos"
                 priority
               />
 
               <PhoneFrame
                 src="/mockups/hero-mobile.jpg"
-                alt="A mesma landing page em versão mobile"
+                alt="O mesmo site em versão mobile"
                 priority
                 className="absolute bottom-0 right-0 z-10 w-[30%] max-w-[168px]"
               />

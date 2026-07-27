@@ -32,12 +32,12 @@ const NAV = [
 ];
 
 const CATEGORIAS = [
-  { name: "Novidades", tall: true },
-  { name: "Feminino" },
-  { name: "Masculino" },
-  { name: "Calçados" },
-  { name: "Acessórios" },
-  { name: "Outlet", accent: true },
+  { name: "Novidades", tall: true, img: "/loja/jaquetas-arara.jpg" },
+  { name: "Feminino", img: "/loja/polo.jpg" },
+  { name: "Masculino", img: "/loja/jaqueta-jeans.jpg" },
+  { name: "Calçados", img: "/loja/tenis.jpg" },
+  { name: "Acessórios", img: "/loja/bolsa.jpg" },
+  { name: "Outlet", accent: true, img: "/loja/jeans-arara.jpg" },
 ];
 
 type Produto = {
@@ -47,17 +47,18 @@ type Produto = {
   off?: string;
   parcela: string;
   tag?: string;
+  img: string;
 };
 
 const PRODUTOS: Produto[] = [
-  { name: "Jaqueta Jeans Oversized", price: "R$ 299,90", old: "R$ 399,90", off: "-25%", parcela: "3x de R$ 99,97 sem juros" },
-  { name: "Camiseta Pima Essential", price: "R$ 89,90", parcela: "2x de R$ 44,95 sem juros", tag: "Novo" },
-  { name: "Calça Alfaiataria Slim", price: "R$ 249,90", old: "R$ 329,90", off: "-24%", parcela: "4x de R$ 62,47 sem juros" },
-  { name: "Tênis Urban Low", price: "R$ 359,90", parcela: "6x de R$ 59,98 sem juros", tag: "Novo" },
-  { name: "Vestido Midi Canelado", price: "R$ 229,90", old: "R$ 279,90", off: "-18%", parcela: "3x de R$ 76,63 sem juros" },
-  { name: "Camisa Linho Manga Curta", price: "R$ 179,90", parcela: "3x de R$ 59,97 sem juros" },
-  { name: "Moletom Boxy Fit", price: "R$ 199,90", old: "R$ 259,90", off: "-23%", parcela: "3x de R$ 66,63 sem juros" },
-  { name: "Bolsa Tote Couro", price: "R$ 419,90", parcela: "6x de R$ 69,98 sem juros", tag: "Novo" },
+  { name: "Jaqueta Jeans Oversized", price: "R$ 299,90", old: "R$ 399,90", off: "-25%", parcela: "3x de R$ 99,97 sem juros", img: "/loja/jaqueta-jeans.jpg" },
+  { name: "Tênis Chuck Off-White", price: "R$ 359,90", parcela: "6x de R$ 59,98 sem juros", tag: "Novo", img: "/loja/tenis.jpg" },
+  { name: "Bolsa Escultural", price: "R$ 419,90", parcela: "6x de R$ 69,98 sem juros", tag: "Novo", img: "/loja/bolsa.jpg" },
+  { name: "Jeans Reto Vintage", price: "R$ 229,90", old: "R$ 279,90", off: "-18%", parcela: "3x de R$ 76,63 sem juros", img: "/loja/jeans-2.jpg" },
+  { name: "Polo Piquet Slim", price: "R$ 129,90", parcela: "2x de R$ 64,95 sem juros", img: "/loja/polo.jpg" },
+  { name: "Tênis Cano Alto", price: "R$ 339,90", old: "R$ 399,90", off: "-15%", parcela: "4x de R$ 84,97 sem juros", img: "/loja/tenis-2.jpg" },
+  { name: "Jaqueta Jeans Escura", price: "R$ 279,90", parcela: "4x de R$ 69,97 sem juros", img: "/loja/jaquetas-arara.jpg" },
+  { name: "Calça Jeans Skinny", price: "R$ 199,90", old: "R$ 249,90", off: "-20%", parcela: "3x de R$ 66,63 sem juros", img: "/loja/jeans-arara.jpg" },
 ];
 
 const BENEFICIOS = [
@@ -94,23 +95,6 @@ function Reveal({
     >
       {children}
     </motion.div>
-  );
-}
-
-/* Placeholder de foto, no clima de catálogo (troque pelos arquivos reais). */
-function Ph({ label, className = "", withHanger = true }: { label: string; className?: string; withHanger?: boolean }) {
-  return (
-    <div className={`flex items-center justify-center bg-[#F1EFEC] ${className}`}>
-      <div className="flex flex-col items-center gap-2 text-[#C4BDB2]">
-        {withHanger && (
-          <svg viewBox="0 0 24 24" className="h-9 w-9" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 5a1.6 1.6 0 011 2.9L4.5 14.5A1.5 1.5 0 005.4 17h13.2a1.5 1.5 0 00.9-2.5L12 7.9" />
-            <path d="M12 5v2.9" />
-          </svg>
-        )}
-        <span className="text-[11px] uppercase tracking-[0.15em]">{label}</span>
-      </div>
-    </div>
   );
 }
 
@@ -234,7 +218,11 @@ export default function LojaSite() {
               </a>
             </div>
           </div>
-          <Ph label="foto de campanha aqui" className="min-h-[420px] lg:min-h-[560px]" />
+          <img
+            src="/loja/boutique.jpg"
+            alt="Interior da loja Brili"
+            className="min-h-[420px] w-full object-cover lg:min-h-[560px]"
+          />
         </section>
 
         {/* ===================== CATEGORIAS ===================== */}
@@ -249,7 +237,7 @@ export default function LojaSite() {
               <Reveal key={c.name} delay={(i % 6) * 0.05} className={c.tall ? "col-span-2 row-span-2 md:col-span-1 md:row-span-2" : ""}>
                 <a href="#produtos" className="group block">
                   <div className="relative overflow-hidden">
-                    <Ph label="" withHanger={false} className={`w-full transition-transform duration-700 group-hover:scale-105 ${c.tall ? "aspect-[3/4] md:h-full" : "aspect-[4/5]"}`} />
+                    <img loading="lazy" decoding="async" src={c.img} alt={c.name} className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${c.tall ? "aspect-[3/4] md:h-full" : "aspect-[4/5]"}`} />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
                       <span className={`text-[15px] font-semibold uppercase tracking-wide text-white ${c.accent ? "text-[#FF5A5F]" : ""}`}>{c.name}</span>
@@ -277,7 +265,7 @@ export default function LojaSite() {
               <Reveal key={p.name} delay={(i % 4) * 0.05}>
                 <div className="group">
                   <a href={waLink(`Olá! Tenho interesse na peça: ${p.name}.`)} target="_blank" rel="noopener noreferrer" className="relative block overflow-hidden">
-                    <Ph label="foto do produto" className="aspect-[3/4] w-full transition-transform duration-700 group-hover:scale-105" />
+                    <img loading="lazy" decoding="async" src={p.img} alt={p.name} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     {p.off && (
                       <span className="absolute left-3 top-3 bg-[#E4002B] px-2 py-1 text-[11px] font-bold text-white">{p.off}</span>
                     )}
@@ -306,12 +294,12 @@ export default function LojaSite() {
         <section id="novidades" className="mx-auto max-w-[1320px] px-5 py-8">
           <div className="grid gap-4 md:grid-cols-2">
             {[
-              { eyebrow: "Denim Collection", title: "O jeans que\ncombina com tudo", cta: "Explorar denim" },
-              { eyebrow: "Alfaiataria", title: "Elegância para\no dia a dia", cta: "Ver alfaiataria" },
+              { eyebrow: "Denim Collection", title: "O jeans que\ncombina com tudo", cta: "Explorar denim", img: "/loja/jaquetas-arara.jpg" },
+              { eyebrow: "Visite a loja", title: "Um espaço feito\npra você", cta: "Conhecer a loja", img: "/loja/boutique.jpg" },
             ].map((b, i) => (
               <Reveal key={b.eyebrow} delay={i * 0.1}>
                 <div className="relative overflow-hidden">
-                  <Ph label="foto de coleção aqui" className="aspect-[16/10] w-full" />
+                  <img loading="lazy" decoding="async" src={b.img} alt={b.eyebrow} className="aspect-[16/10] w-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
                   <div className="absolute inset-0 flex flex-col justify-center gap-4 p-8 md:p-12">
                     <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-[#FF5A5F]">{b.eyebrow}</span>

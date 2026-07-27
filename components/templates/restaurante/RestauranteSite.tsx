@@ -332,7 +332,7 @@ export default function RestauranteSite() {
           <div className="mx-auto grid max-w-[1240px] items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
             <Reveal>
               <div className="relative">
-                <img src="/restaurante/ambiente.jpg" alt="Salão do Fogo & Brasa" className="aspect-[4/5] w-full object-cover" />
+                <img loading="lazy" decoding="async" src="/restaurante/ambiente.jpg" alt="Salão do Fogo & Brasa" className="aspect-[4/5] w-full object-cover" />
                 <div className="absolute -bottom-6 -right-6 hidden bg-[#DB5A2A] px-8 py-6 text-white md:block">
                   <div className={`${PLAYFAIR} text-3xl font-bold`}>25 anos</div>
                   <div className="text-[12px] uppercase tracking-[0.16em] text-white/80">acendendo a brasa</div>
@@ -448,7 +448,7 @@ export default function RestauranteSite() {
               </a>
             </Reveal>
             <Reveal className="order-1 lg:order-2">
-              <img src="/restaurante/corte.jpg" alt="Corte selado com sal grosso" className="aspect-[4/5] w-full object-cover" />
+              <img loading="lazy" decoding="async" src="/restaurante/corte.jpg" alt="Corte selado com sal grosso" className="aspect-[4/5] w-full object-cover" />
             </Reveal>
           </div>
         </section>
@@ -466,7 +466,7 @@ export default function RestauranteSite() {
               {GALERIA.map((g, i) => (
                 <Reveal key={g.src} delay={(i % 4) * 0.06}>
                   <div className="group overflow-hidden">
-                    <img src={g.src} alt={g.alt} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img loading="lazy" decoding="async" src={g.src} alt={g.alt} className="aspect-[3/4] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
                 </Reveal>
               ))}
@@ -508,7 +508,7 @@ export default function RestauranteSite() {
 
         {/* ===================== RESERVA ===================== */}
         <section id="reservar" className="relative overflow-hidden py-24 md:py-32">
-          <img src="/restaurante/mesa.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" src="/restaurante/mesa.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[#100a07]/85" />
           <div className="relative mx-auto grid max-w-[1240px] items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
             <div>

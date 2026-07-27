@@ -267,7 +267,7 @@ export default function AutomotivoSite() {
               <Reveal key={c.nome} delay={(i % 3) * 0.06}>
                 <div className="group flex h-full flex-col border border-white/10 bg-[#161B24] transition-colors hover:border-[#2F6BFF]/50">
                   <div className="relative overflow-hidden">
-                    <img src={c.img} alt={c.nome} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                    <img loading="lazy" decoding="async" src={c.img} alt={c.nome} className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105" />
                     {c.tag && <span className="absolute left-3 top-3 bg-[#2F6BFF] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">{c.tag}</span>}
                   </div>
                   <div className="flex flex-1 flex-col p-5">
@@ -319,14 +319,14 @@ export default function AutomotivoSite() {
               </div>
             </Reveal>
             <Reveal delay={0.1}>
-              <img src="/automotivo/show-mb.jpg" alt="Showroom da Brili Motors" className="aspect-[3/4] w-full object-cover" />
+              <img loading="lazy" decoding="async" src="/automotivo/show-mb.jpg" alt="Showroom da Brili Motors" className="aspect-[3/4] w-full object-cover" />
             </Reveal>
           </div>
         </section>
 
         {/* ===================== FINANCIAMENTO ===================== */}
         <section id="financiamento" className="relative overflow-hidden py-20 md:py-28">
-          <img src="/automotivo/show-1.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
+          <img loading="lazy" decoding="async" src="/automotivo/show-1.jpg" alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-[#0A0C10]/90" />
           <div className="relative mx-auto grid max-w-[1280px] items-center gap-14 px-6 lg:grid-cols-2 lg:gap-20">
             <div>
