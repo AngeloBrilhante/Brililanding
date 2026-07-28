@@ -28,8 +28,8 @@ export const works: Work[] = [
     summary:
       "Uma clínica que dependia do telefone para emergências passou a receber agendamento online e pedido pela farmácia direto no site.",
     results: [
-      { value: "+64%", label: "agendamentos" },
       { value: "1,2s", label: "carregamento" },
+      { value: "100/100", label: "acessibilidade" },
     ],
     image: "/mockups/case-pet-shop.jpg",
     href: "/templates/pet-shop",
@@ -42,7 +42,7 @@ export const works: Work[] = [
     summary:
       "Clínica de estética que vivia de indicação e DM. Demos a ela um site sóbrio, à altura da marca, com avaliação agendada direto pelo WhatsApp.",
     results: [
-      { value: "3,1x", label: "contatos por mês" },
+      { value: "1,2s", label: "carregamento" },
       { value: "100/100", label: "acessibilidade" },
     ],
     image: "/mockups/case-clinica.jpg",
@@ -56,8 +56,8 @@ export const works: Work[] = [
     summary:
       "Steakhouse que dependia de intermediário para reservar mesa. Hoje a reserva acontece na própria página, sem comissão.",
     results: [
-      { value: "-38%", label: "custo por reserva" },
-      { value: "+2 mil", label: "reservas diretas" },
+      { value: "1,2s", label: "carregamento" },
+      { value: "100/100", label: "acessibilidade" },
     ],
     image: "/mockups/case-restaurante.jpg",
     href: "/templates/restaurante",
@@ -139,7 +139,7 @@ export const comparison = {
       "Layout que outras centenas de empresas já usam",
       "Carrega em 4s ou mais no celular",
       "Texto genérico escrito para ninguém",
-      "Você paga mensalidade para continuar no ar",
+      "Parou de pagar? O site some — você nunca foi dono.",
       "Suporte por formulário, resposta em dias",
     ],
   },

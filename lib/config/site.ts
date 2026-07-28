@@ -2,14 +2,22 @@
  * Configuração central da marca e navegação.
  * Edite aqui nome, links do menu e CTAs — refletem na navbar e no footer.
  */
+// WhatsApp da Brili (formato: DDI + DDD + número, só dígitos).
+const whatsapp = "5585998028431";
+const waMessage =
+  "Olá! Vim pelo site da Brili e quero um site que traga mais clientes para o meu negócio. Podemos conversar?";
+
+/** Link direto para o WhatsApp da Brili, com a mensagem já pronta. */
+export const waHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(waMessage)}`;
+
 export const site = {
   name: "Brili",
   tagline: "Sites profissionais sob medida",
   email: "contato@brili.com.br",
-  // WhatsApp da Brili (formato: DDI + DDD + número, só dígitos).
-  whatsapp: "5585998028431",
-  location: "São Paulo, Brasil",
-  ctaPrimary: { label: "Pedir orçamento", href: "#orcamento" },
+  whatsapp,
+  location: "Fortaleza, Brasil",
+  // CTA principal: chamada direta no WhatsApp com apelo de necessidade.
+  ctaPrimary: { label: "Quero vender mais", href: waHref },
   ctaLogin: { label: "Ver trabalhos", href: "#trabalhos" },
 };
 
@@ -22,18 +30,14 @@ export const navItems: NavItem[] = [
   { label: "Contato", href: "#orcamento" },
 ];
 
-/** Marcas exibidas no marquee de prova social (faixa de logos). */
+/** Segmentos atendidos, exibidos na faixa abaixo do hero. */
 export const socialLogos: string[] = [
-  "Nora",
-  "Verta",
-  "Altona",
-  "Kirin",
-  "Meridian",
-  "Osso",
-  "Lumenn",
-  "Cassia",
-  "Vinci",
-  "Aurea",
+  "Estética",
+  "Restaurantes",
+  "Pet shop",
+  "Moda",
+  "Joalheria",
+  "Automotivo",
 ];
 
 /** Barra de promoção fina no topo (fechável). */

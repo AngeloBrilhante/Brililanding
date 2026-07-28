@@ -10,7 +10,12 @@ import { fadeUp, staggerContainer, inViewport } from "@/lib/motion";
  */
 export default function Statement() {
   return (
-    <section className="py-28 sm:py-40 lg:py-48">
+    <section className="relative isolate overflow-hidden py-28 sm:py-40 lg:py-48">
+      {/* brilho roxo ambiente — quebra o preto sem competir com o texto */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 top-1/4 -z-10 h-[520px] w-[520px] rounded-full bg-brand-600/20 blur-[130px]"
+      />
       <div className="container-narrow">
         <motion.div
           variants={staggerContainer(0.12)}
@@ -36,9 +41,9 @@ export default function Statement() {
             variants={fadeUp}
             className="mt-10 max-w-xl text-[17px] leading-relaxed text-cloud-muted"
           >
-            Somos um estúdio pequeno por escolha. Poucos projetos por vez,
-            atendimento direto com quem desenha e programa, e nenhuma etapa
-            terceirizada.
+            Cada projeto é feito sob medida para vender. Você fala direto com
+            quem desenha e programa — sem intermediário, sem etapa terceirizada
+            — e cada detalhe é pensado para transformar visitantes em clientes.
           </motion.p>
         </motion.div>
       </div>

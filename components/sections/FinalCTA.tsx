@@ -14,7 +14,12 @@ import { fadeUp, staggerContainer, inViewport } from "@/lib/motion";
  */
 export default function FinalCTA() {
   return (
-    <section id="orcamento" className="py-32 sm:py-44 lg:py-52">
+    <section id="orcamento" className="relative isolate overflow-hidden py-32 sm:py-44 lg:py-52">
+      {/* brilho roxo ambiente atrás da chamada final */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -bottom-40 left-0 -z-10 h-[600px] w-[720px] rounded-full bg-brand-600/20 blur-[140px]"
+      />
       <div className="container-brili">
         <motion.div
           variants={staggerContainer(0.1)}

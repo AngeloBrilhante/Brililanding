@@ -9,6 +9,7 @@ import Results from "@/components/sections/Results";
 import Comparison from "@/components/sections/Comparison";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Footer from "@/components/layout/Footer";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 
 /**
  * Landing da Brili — composição editorial.
@@ -36,6 +37,7 @@ export default function Home() {
         <FinalCTA />
       </main>
       <Footer />
+      <WhatsAppFloat />
     </>
   );
 }

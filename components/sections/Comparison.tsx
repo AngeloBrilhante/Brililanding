@@ -2,7 +2,10 @@
 
 import { Check, Minus } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
+import Button from "@/components/ui/Button";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { comparison } from "@/lib/config/work";
+import { waHref } from "@/lib/config/site";
 
 /**
  * COMPARATIVO — a única seção clara da página.
@@ -60,6 +63,16 @@ export default function Comparison() {
             </ul>
           </div>
         </div>
+
+        <Reveal className="mt-14 flex flex-col items-center gap-5 text-center">
+          <p className="text-[19px] font-medium text-paper-ink">
+            Cansado de um site que não traz clientes?
+          </p>
+          <Button href={waHref} target="_blank" rel="noopener noreferrer" size="lg">
+            <WhatsAppIcon className="h-[18px] w-[18px]" />
+            Quero um site que vende
+          </Button>
+        </Reveal>
       </div>
     </section>
   );

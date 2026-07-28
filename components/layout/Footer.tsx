@@ -110,7 +110,6 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} {site.name}. Todos os direitos reservados.
           </p>
-          <p>CNPJ 00.000.000/0001-00</p>
         </div>
       </div>
     </footer>

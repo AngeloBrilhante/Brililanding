@@ -4,7 +4,9 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Button from "@/components/ui/Button";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { LaptopFrame, PhoneFrame } from "@/components/ui/DeviceFrame";
+import { waHref } from "@/lib/config/site";
 import { fadeUp, staggerContainer, EASE } from "@/lib/motion";
 
 /**
@@ -21,9 +23,9 @@ import { fadeUp, staggerContainer, EASE } from "@/lib/motion";
  */
 
 const TRUST = [
-  { value: "+120", label: "projetos entregues" },
-  { value: "4,9/5", label: "avaliação dos clientes" },
   { value: "12 dias", label: "prazo médio de entrega" },
+  { value: "< 1,5s", label: "tempo de carregamento" },
+  { value: "Direto", label: "atendimento com quem cria e programa" },
 ];
 
 export default function Hero() {
@@ -97,12 +99,13 @@ export default function Hero() {
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-10 flex flex-wrap items-center gap-3">
-              <Button href="#trabalhos" size="lg">
+              <Button href={waHref} target="_blank" rel="noopener noreferrer" size="lg">
+                <WhatsAppIcon className="h-[18px] w-[18px]" />
+                Quero vender mais
+              </Button>
+              <Button href="#trabalhos" variant="outline" size="lg">
                 Ver trabalhos
                 <ArrowRight className="h-4 w-4" />
-              </Button>
-              <Button href="#orcamento" variant="outline" size="lg">
-                Pedir orçamento
               </Button>
             </motion.div>
 

@@ -25,7 +25,7 @@ export default function Work() {
               Trabalhos
             </span>
             <h2 className="mt-6 max-w-xl text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.03em]">
-              Projetos no ar, resultado medido
+              Modelos por segmento — prontos para navegar
             </h2>
           </div>
           <p className="max-w-xs text-[15px] leading-relaxed text-cloud-muted">
@@ -51,7 +51,10 @@ export default function Work() {
                       flipped ? "lg:order-2 lg:col-start-5" : ""
                     }`}
                   >
-                    <div className="overflow-hidden rounded-xl border border-white/[0.08] bg-ink-800 shadow-card">
+                    <div className="relative overflow-hidden rounded-xl border border-white/[0.08] bg-ink-800 shadow-card">
+                      <span className="absolute left-4 top-4 z-10 rounded-full border border-white/15 bg-ink/70 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-cloud-muted backdrop-blur">
+                        Modelo
+                      </span>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={w.image}

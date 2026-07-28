@@ -11,7 +11,7 @@ export default function Clients() {
       <div className="container-brili py-10 sm:py-12">
         <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:gap-14">
           <p className="shrink-0 text-xs uppercase tracking-[0.2em] text-cloud-faint">
-            Confiam na Brili
+            Segmentos que atendemos
           </p>
 
           <ul className="grid flex-1 grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-8">

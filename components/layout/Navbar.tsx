@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import Button from "@/components/ui/Button";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { navItems, site } from "@/lib/config/site";
 import { useLenis } from "@/components/providers/LenisProvider";
 import { EASE } from "@/lib/motion";
@@ -83,10 +84,12 @@ export default function Navbar() {
           </a>
           <Button
             href={site.ctaPrimary.href}
-            onClick={goTo(site.ctaPrimary.href)}
+            target="_blank"
+            rel="noopener noreferrer"
             size="md"
             className="hidden sm:inline-flex"
           >
+            <WhatsAppIcon className="h-4 w-4" />
             {site.ctaPrimary.label}
           </Button>
 
@@ -127,10 +130,13 @@ export default function Navbar() {
             <div className="p-4 pt-2">
               <Button
                 href={site.ctaPrimary.href}
-                onClick={goTo(site.ctaPrimary.href)}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
                 size="lg"
                 className="w-full"
               >
+                <WhatsAppIcon className="h-[18px] w-[18px]" />
                 {site.ctaPrimary.label}
               </Button>
             </div>

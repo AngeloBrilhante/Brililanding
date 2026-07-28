@@ -11,7 +11,12 @@ import { fadeUp, staggerContainer, inViewport } from "@/lib/motion";
  */
 export default function Results() {
   return (
-    <section className="border-y border-white/[0.06] py-24 sm:py-32">
+    <section className="relative isolate overflow-hidden border-y border-white/[0.06] py-24 sm:py-32">
+      {/* brilho roxo ambiente */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[-10%] top-1/2 -z-10 h-[420px] w-[620px] -translate-y-1/2 rounded-full bg-brand-500/15 blur-[130px]"
+      />
       <div className="container-brili">
         <motion.div
           variants={staggerContainer(0.12)}
