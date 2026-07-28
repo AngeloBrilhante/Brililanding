@@ -12,7 +12,12 @@ import { capabilities } from "@/lib/config/work";
  */
 export default function Capabilities() {
   return (
-    <section id="recursos" className="py-28 sm:py-36 lg:py-44">
+    <section id="recursos" className="relative isolate overflow-hidden py-28 sm:py-36 lg:py-44">
+      {/* brilho roxo ambiente (padrão intercalado entre as seções) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute right-[-12%] top-1/3 -z-10 h-[460px] w-[620px] -translate-y-1/2 rounded-full bg-brand-500/15 blur-[130px]"
+      />
       <div className="container-brili">
         <Reveal className="max-w-2xl">
           <span className="eyebrow">

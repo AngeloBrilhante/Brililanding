@@ -13,7 +13,7 @@ export const waHref = `https://wa.me/${whatsapp}?text=${encodeURIComponent(waMes
 export const site = {
   name: "Brili",
   tagline: "Sites profissionais sob medida",
-  email: "contato@brili.com.br",
+  email: "brilisystems.ofc@gmail.com",
   whatsapp,
   location: "Fortaleza, Brasil",
   // CTA principal: chamada direta no WhatsApp com apelo de necessidade.
